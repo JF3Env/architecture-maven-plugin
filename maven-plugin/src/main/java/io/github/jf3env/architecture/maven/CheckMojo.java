@@ -60,9 +60,9 @@ public final class CheckMojo extends AbstractMojo {
             "Apply architecture:check to a complete application module, not a POM aggregator");
       }
       var release = project.getProperties().getProperty("maven.compiler.release");
-      if (release != null && !"24".equals(release)) {
+      if (release != null && !"25".equals(release)) {
         throw new IllegalArgumentException(
-            "This version supports Java release 24; configured release is " + release);
+            "This version supports Java release 25; configured release is " + release);
       }
       request = request();
       report = new SourceRules().analyze(request);

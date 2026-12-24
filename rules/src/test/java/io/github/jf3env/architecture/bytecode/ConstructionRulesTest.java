@@ -133,7 +133,7 @@ class ConstructionRulesTest {
     var classes = Files.createTempDirectory(this.directory, "classes-");
     var arguments =
         new java.util.ArrayList<>(
-            List.of("--release", "24", "-proc:none", "-d", classes.toString()));
+            List.of("--release", "25", "-proc:none", "-d", classes.toString()));
     for (var index = 0; index < sources.length; index++) {
       var source = sources[index];
       var input = this.directory.resolve(fileName(source, index));

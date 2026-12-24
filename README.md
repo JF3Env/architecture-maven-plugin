@@ -9,7 +9,7 @@ The [migration contract](docs/migration.md) records every slice and its evidence
 
 ## Build
 
-Use JDK 24 and the Maven 3.9.16 Wrapper:
+Use JDK 25 and the Maven 3.9.16 Wrapper:
 
 ```sh
 ./mvnw test
@@ -187,6 +187,11 @@ resolution; no rule needs more than the name of a caught exception. Package meta
 may live in any package. Every required identity must select at least one class: a rule that checks nothing is
 an analysis error, never an approval. Resolution cannot be disabled or replaced through ArchUnit
 configuration, and the analyzer preserves its caller's context classloader and configuration.
+
+Since `1.3.0-SNAPSHOT`, the analyses read Java 25 sources, and `check` accepts a module whose
+`maven.compiler.release` is 25. The contracts and their identities are the ones of `1.2.1-SNAPSHOT`.
+`check-iosp` reads `Stream.gather` with `Gatherers.windowFixed` or `Gatherers.windowSliding` as plumbing, like `boxed`.
+Use `1.2.x` for a module on Java 24.
 
 Since `1.2.1-SNAPSHOT`, `INTEGRATION_EVENTS_ARE_PUBLIC_RECORDS` and
 `TRANSACTIONS_BELONG_TO_APPLICATION` select the complete application class inventory and express

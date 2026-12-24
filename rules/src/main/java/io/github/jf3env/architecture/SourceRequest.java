@@ -19,11 +19,11 @@ public record SourceRequest(
     Path classesDirectory,
     List<Path> classpath) {
   public SourceRequest {
-    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_24)) {
+    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_25)) {
       throw new IllegalArgumentException("A valid Java basePackage is required");
     }
     if (aggregateRootAnnotation == null
-        || !SourceVersion.isName(aggregateRootAnnotation, SourceVersion.RELEASE_24)) {
+        || !SourceVersion.isName(aggregateRootAnnotation, SourceVersion.RELEASE_25)) {
       throw new IllegalArgumentException(
           "A valid Java aggregateRootAnnotation class name is required");
     }

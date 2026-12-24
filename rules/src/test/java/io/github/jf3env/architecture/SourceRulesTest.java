@@ -265,6 +265,24 @@ class SourceRulesTest {
   }
 
   @Test
+  void theSyntaxOfJava25IsAnalyzed() throws Exception {
+    compile(
+        "com.acme.orders.domain",
+        "sealed interface Shape permits Circle, Square {}"
+            + " record Circle(double radius) implements Shape {}"
+            + " record Square(double side) implements Shape {}"
+            + " double area(Shape shape) { return switch (shape) {"
+            + " case Circle(var radius) when radius > 0 -> Math.PI * radius * radius;"
+            + " case Circle _ -> 0;"
+            + " case Square(var side) -> side * side; }; }"
+            + " static class Base { Base(int size) {} }"
+            + " static class Checked extends Base { Checked(int size) {"
+            + " if (size < 0) { throw new IllegalArgumentException(); }"
+            + " super(size); } }");
+    assertEquals(Set.of(), findings(analyze("com.acme")));
+  }
+
+  @Test
   void missingEmptyAndCorruptEvidenceIsRejected() throws Exception {
     assertThrows(IOException.class, () -> analyze("com.acme"));
     compile("com.acme.orders.domain", "int value() { return 1; }");
@@ -413,7 +431,7 @@ class SourceRulesTest {
                 null,
                 "-proc:none",
                 "--release",
-                "24",
+                "25",
                 "-classpath",
                 classes.toString(),
                 "-d",

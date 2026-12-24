@@ -132,7 +132,7 @@ public final class IospAnalysis {
   private static PMDConfiguration configuration() {
     var configuration = new PMDConfiguration();
     configuration.setDefaultLanguageVersion(
-        LanguageRegistry.PMD.getLanguageById("java").getVersion("24"));
+        LanguageRegistry.PMD.getLanguageById("java").getVersion("25"));
     configuration.setClassLoader(IospAnalysis.class.getClassLoader());
     configuration.setThreads(1);
     configuration.setIgnoreIncrementalAnalysis(true);

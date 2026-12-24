@@ -30,6 +30,7 @@ final class IospCallPolicy {
           "flatMapToInt",
           "flatMapToLong",
           "flatMapToDouble",
+          "gather",
           "filter",
           "toList",
           "collect",
@@ -82,6 +83,10 @@ final class IospCallPolicy {
           Set.of("emptyList", "emptySet", "emptyMap", "singletonList", "singleton", "singletonMap"),
           "java.util.Objects",
           Set.of("requireNonNull", "requireNonNullElse", "requireNonNullElseGet"),
+          // A window only cuts a stream into groups. The other gatherers run a function of the
+          // caller.
+          "java.util.stream.Gatherers",
+          Set.of("windowFixed", "windowSliding"),
           "java.lang.Enum",
           Set.of("name"),
           "java.lang.Throwable",

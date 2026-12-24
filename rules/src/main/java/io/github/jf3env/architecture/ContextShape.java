@@ -41,7 +41,7 @@ public final class ContextShape {
   }
 
   public static ContextShape of(String basePackage, String platformPackage) {
-    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_24)) {
+    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_25)) {
       throw new IllegalArgumentException("A valid Java basePackage is required");
     }
     var platform = platformPackage == null ? DEFAULT_PLATFORM_PACKAGE : platformPackage;
