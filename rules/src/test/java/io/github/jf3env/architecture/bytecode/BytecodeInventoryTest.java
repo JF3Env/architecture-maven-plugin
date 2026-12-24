@@ -151,7 +151,7 @@ class BytecodeInventoryTest {
     var output = Files.createTempDirectory(temporary, "classes-");
     var arguments =
         new java.util.ArrayList<>(
-            List.of("--release", "24", "-proc:none", "-d", output.toString()));
+            List.of("--release", "25", "-proc:none", "-d", output.toString()));
     if (!dependencies.isEmpty()) {
       arguments.addAll(
           List.of(

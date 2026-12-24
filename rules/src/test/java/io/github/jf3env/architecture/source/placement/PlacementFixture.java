@@ -56,7 +56,7 @@ final class PlacementFixture {
     }
     var classes = Files.createTempDirectory(directory, "classes-");
     var arguments =
-        new ArrayList<String>(List.of("--release", "24", "-proc:none", "-d", classes.toString()));
+        new ArrayList<String>(List.of("--release", "25", "-proc:none", "-d", classes.toString()));
     files.forEach(file -> arguments.add(file.toString()));
     var exit =
         ToolProvider.getSystemJavaCompiler()
@@ -84,7 +84,7 @@ final class PlacementFixture {
   private static PMDConfiguration configuration() {
     var configuration = new PMDConfiguration();
     configuration.setDefaultLanguageVersion(
-        LanguageRegistry.PMD.getLanguageById("java").getVersion("24"));
+        LanguageRegistry.PMD.getLanguageById("java").getVersion("25"));
     configuration.setClassLoader(PlacementFixture.class.getClassLoader());
     configuration.setThreads(1);
     configuration.setIgnoreIncrementalAnalysis(true);

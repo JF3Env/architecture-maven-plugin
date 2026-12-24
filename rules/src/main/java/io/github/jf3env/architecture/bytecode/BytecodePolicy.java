@@ -60,7 +60,7 @@ public record BytecodePolicy(
 
   private static String defaulted(String configured, String fallback) {
     var value = configured == null || configured.isBlank() ? fallback : configured;
-    if (!SourceVersion.isName(value, SourceVersion.RELEASE_24)) {
+    if (!SourceVersion.isName(value, SourceVersion.RELEASE_25)) {
       throw new IllegalArgumentException(
           "A valid fully qualified marker type is required: " + value);
     }

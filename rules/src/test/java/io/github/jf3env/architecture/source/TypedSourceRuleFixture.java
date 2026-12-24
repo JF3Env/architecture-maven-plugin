@@ -31,7 +31,7 @@ final class TypedSourceRuleFixture {
   static PMDConfiguration configuration() {
     var configuration = new PMDConfiguration();
     configuration.setDefaultLanguageVersion(
-        LanguageRegistry.PMD.getLanguageById("java").getVersion("24"));
+        LanguageRegistry.PMD.getLanguageById("java").getVersion("25"));
     configuration.setClassLoader(TypedSourceRuleFixture.class.getClassLoader());
     configuration.setThreads(1);
     configuration.setIgnoreIncrementalAnalysis(true);
@@ -56,7 +56,7 @@ final class TypedSourceRuleFixture {
                 null,
                 null,
                 "--release",
-                "24",
+                "25",
                 "-proc:none",
                 "-d",
                 classes.toString(),

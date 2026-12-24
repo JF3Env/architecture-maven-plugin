@@ -28,7 +28,7 @@ final class CompiledArchitectureFixture {
     var sources = Files.createTempDirectory(temporary, "sources-");
     var classes = Files.createTempDirectory(temporary, "classes-");
     var arguments =
-        new ArrayList<>(List.of("--release", "24", "-proc:none", "-d", classes.toString()));
+        new ArrayList<>(List.of("--release", "25", "-proc:none", "-d", classes.toString()));
     for (var declaration : declarations.entrySet()) {
       var name = declaration.getKey();
       var path = sources.resolve(name.replace('.', '/') + ".java");

@@ -93,7 +93,7 @@ class CompiledInvocationsTest {
 
   private static ASTCompilationUnit parse(String source, ClassLoader loader) throws Exception {
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     properties.setClassLoader(loader);
     var processor = new JavaLanguageProcessor(properties);
     try (var registry = LanguageProcessorRegistry.singleton(processor);
@@ -125,7 +125,7 @@ class CompiledInvocationsTest {
   private static ResourceLoader compile(Map<String, String> sources, boolean lombok)
       throws IOException {
     var compiler = ToolProvider.getSystemJavaCompiler();
-    assertNotNull(compiler, "Java 24 JDK required");
+    assertNotNull(compiler, "Java 25 JDK required");
     var diagnostics = new DiagnosticCollector<JavaFileObject>();
     Map<String, ByteArrayOutputStream> outputs = new HashMap<>();
     try (var standard = compiler.getStandardFileManager(diagnostics, null, null);
@@ -150,7 +150,7 @@ class CompiledInvocationsTest {
             }) {
       var options =
           new ArrayList<>(
-              List.of("--release", "24", "-classpath", System.getProperty("java.class.path")));
+              List.of("--release", "25", "-classpath", System.getProperty("java.class.path")));
       options.addAll(
           lombok
               ? List.of("-processor", "lombok.launch.AnnotationProcessorHider$AnnotationProcessor")

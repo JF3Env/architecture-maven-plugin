@@ -432,7 +432,7 @@ class VerifiedConstructionTest {
 
   private static ASTCompilationUnit parse(String source, ClassLoader loader) throws Exception {
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     properties.setClassLoader(loader);
     var processor = new JavaLanguageProcessor(properties);
     try (var registry = LanguageProcessorRegistry.singleton(processor);
@@ -636,7 +636,7 @@ class VerifiedConstructionTest {
       var options =
           List.of(
               "--release",
-              "24",
+              "25",
               "-classpath",
               System.getProperty("java.class.path"),
               "-processor",
@@ -740,7 +740,7 @@ class VerifiedConstructionTest {
         }
         """);
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     var processor = new JavaLanguageProcessor(properties);
     try (var registry = LanguageProcessorRegistry.singleton(processor);
         var document = TextDocument.readOnlyString(source, processor.getLanguageVersion())) {
@@ -1806,7 +1806,7 @@ class VerifiedConstructionTest {
     var file = this.temporary.resolve("Constructions.java");
     Files.writeString(file, source);
     var compiler = ToolProvider.getSystemJavaCompiler();
-    assertNotNull(compiler, "Java 24 JDK required");
+    assertNotNull(compiler, "Java 25 JDK required");
     assertEquals(
         0,
         compiler.run(
@@ -1814,7 +1814,7 @@ class VerifiedConstructionTest {
             null,
             null,
             "--release",
-            "24",
+            "25",
             "-proc:none",
             "-d",
             this.temporary.toString(),

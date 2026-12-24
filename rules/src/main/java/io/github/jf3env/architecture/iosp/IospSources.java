@@ -180,7 +180,7 @@ public final class IospSources {
     var paths = inventory(sources, ".java", requireFiles);
     var units = new LinkedHashMap<String, SourceUnit>();
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     var processor = new JavaLanguageProcessor(properties);
     try (var registry = LanguageProcessorRegistry.singleton(processor)) {
       for (var path : paths) {

@@ -36,7 +36,7 @@ final class PassthroughFixture {
                 null,
                 null,
                 "--release",
-                "24",
+                "25",
                 "-proc:none",
                 "-classpath",
                 System.getProperty("java.class.path"),
@@ -63,7 +63,7 @@ final class PassthroughFixture {
   private static PMDConfiguration configuration() {
     var configuration = new PMDConfiguration();
     configuration.setDefaultLanguageVersion(
-        LanguageRegistry.PMD.getLanguageById("java").getVersion("24"));
+        LanguageRegistry.PMD.getLanguageById("java").getVersion("25"));
     configuration.setClassLoader(PassthroughFixture.class.getClassLoader());
     configuration.setThreads(1);
     configuration.setIgnoreIncrementalAnalysis(true);

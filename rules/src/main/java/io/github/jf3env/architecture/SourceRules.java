@@ -34,7 +34,7 @@ public final class SourceRules {
     try (var loader = classLoader(request)) {
       var configuration = new PMDConfiguration();
       configuration.setDefaultLanguageVersion(
-          LanguageRegistry.PMD.getLanguageById("java").getVersion("24"));
+          LanguageRegistry.PMD.getLanguageById("java").getVersion("25"));
       configuration.setClassLoader(loader);
       configuration.setThreads(1);
       configuration.setIgnoreIncrementalAnalysis(true);

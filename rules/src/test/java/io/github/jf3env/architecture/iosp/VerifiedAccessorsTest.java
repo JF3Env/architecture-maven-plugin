@@ -388,7 +388,7 @@ class VerifiedAccessorsTest {
 
   private static Map<String, JMethodSig> sourceMethods(String source) throws Exception {
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     var processor = new JavaLanguageProcessor(properties);
     try (var registry = LanguageProcessorRegistry.singleton(processor);
         var document = TextDocument.readOnlyString(source, processor.getLanguageVersion())) {
@@ -592,7 +592,7 @@ class VerifiedAccessorsTest {
   @Test
   void arrayCloneSignatureAloneDoesNotProveAFieldDerivedReceiver() throws Exception {
     var properties = new JavaLanguageProperties();
-    properties.setLanguageVersion("24");
+    properties.setLanguageVersion("25");
     var processor = new JavaLanguageProcessor(properties);
     var source = "final class ArrayCall { int[] values; int[] read() { return values.clone(); } }";
     try (var registry = LanguageProcessorRegistry.singleton(processor);
@@ -901,7 +901,7 @@ class VerifiedAccessorsTest {
     var file = this.temporary.resolve(name + ".java");
     Files.writeString(file, source);
     var compiler = ToolProvider.getSystemJavaCompiler();
-    assertNotNull(compiler, "Java 24 JDK required");
+    assertNotNull(compiler, "Java 25 JDK required");
     assertEquals(
         0,
         compiler.run(
@@ -909,7 +909,7 @@ class VerifiedAccessorsTest {
             null,
             null,
             "--release",
-            "24",
+            "25",
             "-proc:none",
             "-d",
             this.temporary.toString(),

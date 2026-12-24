@@ -35,7 +35,7 @@ public record IospRequest(
   }
 
   public IospRequest {
-    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_24)) {
+    if (basePackage == null || !SourceVersion.isName(basePackage, SourceVersion.RELEASE_25)) {
       throw new IllegalArgumentException("A valid Java basePackage is required");
     }
     sourceRoot = sourceRoot.toAbsolutePath().normalize();
