@@ -268,6 +268,22 @@ class IospRuleTest {
   }
 
   @Test
+  void windowsOfAStreamConnectStepsLikeBoxedDoes() {
+    var window = ".gather(java.util.stream.Gatherers.windowSliding(2))";
+    var delegating =
+        "List<Integer> run() { return repo.values().stream()"
+            + window
+            + ".map(this::weigh).toList(); }"
+            + " int weigh(List<Integer> pair) { return pair.size(); }";
+    var calculating =
+        "boolean run(List<Integer> values) { return values.stream()"
+            + window
+            + ".allMatch(pair -> pair.getFirst() <= pair.getLast()); }";
+    assertFalse(mixed(analyze(delegating)));
+    assertFalse(mixed(analyze(calculating)));
+  }
+
+  @Test
   void configuredPlumbingCallsStopCountingAsImplementation() {
     var member = "boolean run() { return java.util.Objects.nonNull(repo.values()); }";
     assertTrue(mixed(this.analyze(member)), "Objects.nonNull is implementation by default");

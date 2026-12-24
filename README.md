@@ -190,6 +190,7 @@ configuration, and the analyzer preserves its caller's context classloader and c
 
 Since `1.3.0-SNAPSHOT`, the analyses read Java 25 sources, and `check` accepts a module whose
 `maven.compiler.release` is 25. The contracts and their identities are the ones of `1.2.1-SNAPSHOT`.
+`check-iosp` reads `Stream.gather` with `Gatherers.windowFixed` or `Gatherers.windowSliding` as plumbing, like `boxed`.
 Use `1.2.x` for a module on Java 24.
 
 Since `1.2.1-SNAPSHOT`, `INTEGRATION_EVENTS_ARE_PUBLIC_RECORDS` and
